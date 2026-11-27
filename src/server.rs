@@ -1917,7 +1917,7 @@ fn expected_history_datasets(
 ) -> Option<&'static [&'static str]> {
     const BINANCE_FR: &[&str] = &["trades", "funding", "interest", "liquidations"];
     const GATE_FR: &[&str] = &["trades", "funding", "interest", "liquidations"];
-    const BITGET_FR: &[&str] = &["trades", "funding", "interest"];
+    const FR_WITHOUT_LIQUIDATIONS: &[&str] = &["trades", "funding", "interest"];
     const BINANCE_INTRA: &[&str] = &["trades", "funding", "interest"];
     const BYBIT_INTRA: &[&str] = &["trades", "funding", "interest"];
     const MM: &[&str] = &["trades"];
@@ -1939,6 +1939,7 @@ fn expected_history_datasets(
                 | "binance-intra-arb01"
                 | "bybit-intra-arb01"
                 | "bybit-intra-arb02"
+                | "bybit_fr_arb02"
                 | "bitget_fr_arb01"
                 | "bitget_fr_arb02"
                 | "bitget_fr_arb03"
@@ -1952,7 +1953,7 @@ fn expected_history_datasets(
     match (exchange, strategy_kind) {
         ("binance", "funding_rate") => Some(BINANCE_FR),
         ("gate", "funding_rate") => Some(GATE_FR),
-        ("bitget", "funding_rate") => Some(BITGET_FR),
+        ("bitget" | "bybit", "funding_rate") => Some(FR_WITHOUT_LIQUIDATIONS),
         ("binance", "intra_exchange") => Some(BINANCE_INTRA),
         ("bybit", "intra_exchange") => Some(BYBIT_INTRA),
         ("okx" | "okex", "market_making") => Some(OKX_MM),
@@ -3258,6 +3259,16 @@ mod tests {
                 "sg",
                 "bybit",
                 "intra_exchange",
+                "unified"
+            ),
+            Some(["trades", "funding", "interest"].as_slice())
+        );
+        assert_eq!(
+            expected_history_datasets(
+                "bybit_fr_arb02",
+                "local",
+                "bybit",
+                "funding_rate",
                 "unified"
             ),
             Some(["trades", "funding", "interest"].as_slice())
